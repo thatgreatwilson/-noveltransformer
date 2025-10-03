@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小说封面风格转换器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>小说封面风格转换器</h1>
+      <div class="right-actions">
+        <label class="ratio">
+          画布尺寸
+          <select id="canvasSize">
+            <option value="1200x1800">1200 × 1800（常用）</option>
+            <option value="1600x2560">1600 × 2560</option>
+            <option value="1800x2700">1800 × 2700（6×9 英寸）</option>
+          </select>
+        </label>
+        <button id="toggleGrid" title="显示/隐藏网格">网格</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="controls">
+        <section>
+          <label class="file">
+            上传封面图
+            <input type="file" id="fileInput" accept="image/*" />
+          </label>
+        </section>
+
+        <section>
+          <label>
+            风格预设
+            <select id="preset">
+              <option value="fantasy">奇幻 Fantasy</option>
+              <option value="romance">言情 Romance</option>
+              <option value="scifi">科幻 Sci‑Fi</option>
+              <option value="mystery">悬疑 Mystery</option>
+              <option value="historical">古风 Historical</option>
+              <option value="minimal">极简 Minimal</option>
+              <option value="wuxia">武侠 Wuxia</option>
+            </select>
+          </label>
+          <div class="row">
+            <button id="randomize">随机色彩</button>
+            <button id="reset">重置</button>
+          </div>
+        </section>
+
+        <section>
+          <label>
+            书名 Title
+            <input type="text" id="title" placeholder="书名" value="无标题小说" />
+          </label>
+          <label>
+            副标题 Subtitle（可选）
+            <input type="text" id="subtitle" placeholder="副标题" />
+          </label>
+          <label>
+            作者 Author
+            <input type="text" id="author" placeholder="作者名" value="某某" />
+          </label>
+          <div class="row">
+            <label>
+              标题位置
+              <select id="titlePosition">
+                <option value="top">上</option>
+                <option value="center" selected>中</option>
+                <option value="bottom">下</option>
+              </select>
+            </label>
+            <label>
+              对齐
+              <select id="textAlign">
+                <option value="center" selected>居中</option>
+                <option value="left">居左</option>
+                <option value="right">居右</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>
+              主色
+              <input type="color" id="primaryColor" />
+            </label>
+            <label>
+              副色
+              <input type="color" id="secondaryColor" />
+            </label>
+            <label>
+              文本色
+              <input type="color" id="textColor" />
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <div class="row">
+            <button id="downloadPng">导出 PNG</button>
+            <button id="downloadJpg">导出 JPG</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="preview">
+        <canvas id="canvas" width="1200" height="1800"></canvas>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>纯前端离线运行 · 本地处理图像 · 无需上传</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
